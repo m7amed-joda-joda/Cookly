@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "830307738687",
+    "project_id": "cookly-a83b9",
+    "storage_bucket": "cookly-a83b9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:830307738687:android:d473fc4acee0ce82c3c48a",
+        "android_client_info": {
+          "package_name": "com.team.cookly"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1VkURK1fMzgBSHrX4lPWzO3kghjGgRnA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
