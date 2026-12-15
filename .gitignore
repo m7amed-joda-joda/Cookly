@@ -33,3 +33,20 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+
+# OS generated files (Windows / macOS / Linux)
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Office & Documentation temporary files (مهم لمجلد docs)
+~$*
+*.tmp
+*.bak
+*.swp
