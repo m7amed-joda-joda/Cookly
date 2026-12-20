@@ -69,6 +69,30 @@ public class fragment_register extends Fragment {
     }
 
     private boolean validate(String name, String email, String password) {
+        binding.tilName.setError(null);
+        binding.tilEmail.setError(null);
+        binding.passwordCON.setError(null);
+
+        if (InputValidator.isValidName(name)) {
+            binding.tilName.setError("Name is required");
+            return false;
+        }
+        if (InputValidator.isValidEmail(email)) {
+            binding.tilEmail.setError("Enter a valid email");
+            return false;
+        }
+        if (InputValidator.isValidPassword(password)) {
+            binding.passwordCON.setError("At least 8 characters");
+            return false;
+        }
+        if (binding.spCountry.getSelectedItemPosition() == 0) {
+            Toast.makeText(getContext(), "Please select your country", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        if (UriImageSelected == null) {
+            Toast.makeText(getContext(), "Please select a profile photo", Toast.LENGTH_SHORT).show();
+            return false;
+        }
 
         return true;
     }
