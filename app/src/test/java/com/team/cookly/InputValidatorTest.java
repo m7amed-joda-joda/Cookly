@@ -9,5 +9,6 @@ public class InputValidatorTest {
     @Test public void nullEmail() { assertFalse(InputValidator.isValidEmail(null)); }
     @Test public void shortPassword() { assertFalse(InputValidator.isValidPassword("1234567")); }
     @Test public void validPassword() { assertTrue(InputValidator.isValidPassword("12345678")); }
-
+    @Test public void notEmptyText() { assertTrue(InputValidator.isNotEmpty("abc")); }
+    @Test public void emptyText() { assertFalse(InputValidator.isNotEmpty("   ")); }
 }
