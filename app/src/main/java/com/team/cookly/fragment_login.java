@@ -7,6 +7,8 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
+
 import com.google.firebase.auth.FirebaseAuth;
 import com.team.cookly.databinding.FragmentLoginBinding;
 
@@ -53,6 +55,34 @@ public class fragment_login extends Fragment {
     }
 
     private void login() {
+        String email = binding.etEmail.getText().toString().trim();
+        String password = binding.etPassword.getText().toString().trim();
+
+        if (!InputValidator.isValidEmail(email)) {
+            binding.etEmail.setError("Enter a valid email");
+            return;
+        }
+        if (!InputValidator.isNotEmpty(password)) {
+            binding.etPassword.setError("Password is required");
+            return;
+        }
+
+        binding.progressBar.setVisibility(View.VISIBLE);
+        binding.btnSignIn.setEnabled(false);
+
+        firebaseAuth.signInWithEmailAndPassword(email, password)
+                .addOnSuccessListener(result -> {
+                    saveEmail(email);
+                    binding.progressBar.setVisibility(View.GONE);
+                    //  الانتقال إلى الشاشة الرئيسية
+                    Toast.makeText(requireActivity(), "Signed in successfully", Toast.LENGTH_SHORT).show();
+                })
+                .addOnFailureListener(e -> {
+                    binding.progressBar.setVisibility(View.GONE);
+                    binding.btnSignIn.setEnabled(true);
+                    Toast.makeText(requireActivity(), "Wrong email or password", Toast.LENGTH_SHORT).show();
+                });
+
 
     }
 
