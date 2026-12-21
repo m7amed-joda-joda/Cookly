@@ -1,5 +1,23 @@
 <resources>
     <string name="app_name">Cookly</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <string-array name="countries_array">
+        <item>Saudi Arabia</item>
+        <item>Egypt</item>
+        <item>palestine</item>
+        <item>United Arab Emirates</item>
+        <item>Germany</item>
+        <item>Jordan</item>
+        <item>Kuwait</item>
+        <item>Morocco</item>
+        <item>Qatar</item>
+        <item>Sweden</item>
+        <item>United Kingdom</item>
+        <item>France</item>
+        <item>Italy</item>
+        <item>Spain</item>
+        <item>Netherlands</item>
+        <item>Switzerland</item>
+    </string-array>
 </resources>
