@@ -1,4 +1,4 @@
-package com.team.cookly.Model;
+package com.team.cookly.model;
 
 import java.io.Serializable;
 
