@@ -1,6 +1,6 @@
-package com.team.cookly;
+package com.team.cookly.utils;
 
-import com.team.cookly.Model.Recipe;
+import com.team.cookly.model.Recipe;
 
 import java.util.Collections;
 import java.util.List;
