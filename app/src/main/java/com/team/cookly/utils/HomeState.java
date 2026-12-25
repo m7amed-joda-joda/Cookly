@@ -7,4 +7,7 @@ public class HomeState {
         return !isLoading && count == 0;
     }
 
+    public static boolean showList(boolean isLoading, int count) {
+        return !isLoading && count > 0;
+    }
 }

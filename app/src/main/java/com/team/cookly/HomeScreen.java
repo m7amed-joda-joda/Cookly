@@ -81,6 +81,7 @@ public class HomeScreen extends AppCompatActivity {
     private void updateScreen(int count) {
         binding.progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
         binding.tvEmpty.setVisibility(HomeState.showEmptyMessage(isLoading, count) ? View.VISIBLE : View.GONE);
+        binding.recyclerView.setVisibility(HomeState.showList(isLoading, count) ? View.VISIBLE : View.GONE);
     }
 
     @Override
