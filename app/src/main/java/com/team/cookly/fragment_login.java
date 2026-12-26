@@ -1,9 +1,12 @@
 package com.team.cookly;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+
 import androidx.fragment.app.Fragment;
+
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -74,7 +77,10 @@ public class fragment_login extends Fragment {
                 .addOnSuccessListener(result -> {
                     saveEmail(email);
                     binding.progressBar.setVisibility(View.GONE);
-                    //  الانتقال إلى الشاشة الرئيسية
+                    if (getActivity() != null) {
+                        startActivity(new Intent(requireContext(), HomeScreen.class));
+                        getActivity().finishAffinity();
+                    }
                     Toast.makeText(requireActivity(), "Signed in successfully", Toast.LENGTH_SHORT).show();
                 })
                 .addOnFailureListener(e -> {
