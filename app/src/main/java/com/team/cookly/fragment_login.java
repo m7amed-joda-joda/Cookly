@@ -14,6 +14,7 @@ import android.widget.Toast;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.team.cookly.databinding.FragmentLoginBinding;
+import com.team.cookly.utils.InputValidator;
 
 
 public class fragment_login extends Fragment {

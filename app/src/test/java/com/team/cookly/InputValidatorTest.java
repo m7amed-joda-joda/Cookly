@@ -1,5 +1,8 @@
 package com.team.cookly;
 import static org.junit.Assert.*;
+
+import com.team.cookly.utils.InputValidator;
+
 import org.junit.Test;
 public class InputValidatorTest {
     @Test public void validName() { assertTrue(InputValidator.isValidName("Ali")); }

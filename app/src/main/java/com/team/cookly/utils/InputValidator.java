@@ -1,4 +1,4 @@
-package com.team.cookly;
+package com.team.cookly.utils;
 
 public class InputValidator {
     public static boolean isValidName(String name) {
