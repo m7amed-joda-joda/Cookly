@@ -1,4 +1,4 @@
-package com.team.cookly;
+package com.team.cookly.adpter;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.team.cookly.R;
 import com.team.cookly.databinding.ItemRecipeCardBinding;
 import com.team.cookly.model.Recipe;
 
