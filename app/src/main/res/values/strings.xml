@@ -20,4 +20,15 @@
         <item>Netherlands</item>
         <item>Switzerland</item>
     </string-array>
+
+    <string-array name="recipe_categories">
+        <item>Breakfast</item>
+        <item>Main Dishes</item>
+        <item>Salads</item>
+        <item>Soups</item>
+        <item>Desserts</item>
+        <item>Drinks</item>
+        <item>Snacks</item>
+    </string-array>
+
 </resources>
