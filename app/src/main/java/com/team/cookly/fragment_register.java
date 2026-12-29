@@ -1,5 +1,6 @@
 package com.team.cookly;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,6 +14,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.team.cookly.utils.InputValidator;
 
 import android.net.Uri;
 import android.os.Bundle;
@@ -165,11 +167,10 @@ public class fragment_register extends Fragment {
                             "Account created successfully",
                             Toast.LENGTH_SHORT).show();
 
-                    // الانتقال إلى الشاشة الرئيسية
-//                    if(getActivity() != null){
-//                        startActivity(new Intent(requireContext(),HomeScreen.class));
-//                        getActivity().finishAffinity();
-//                    }
+                    if (getActivity() != null) {
+                        startActivity(new Intent(requireContext(), HomeScreen.class));
+                        getActivity().finishAffinity();
+                    }
                 })
                 .addOnFailureListener(e -> {
                     if (!isAdded() || binding == null) return;

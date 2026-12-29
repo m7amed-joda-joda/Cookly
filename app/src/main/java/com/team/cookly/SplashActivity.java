@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import com.team.cookly.databinding.ActivitySplashBinding;
+import com.team.cookly.utils.SplashRouter;
 
 public class SplashActivity extends AppCompatActivity {
     private ActivitySplashBinding binding;
