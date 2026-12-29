@@ -78,10 +78,9 @@ public class AddRecipeActivity extends AppCompatActivity {
         String steps = binding.etSteps.getText().toString().trim();
         String videoUrl = binding.etVideo.getText().toString().trim();
 
-        // التأكد كمن صحة المدخلات
-//        if () {
-//            return;
-//        }
+        if (!isInputValid(title, category, ingredients, steps, videoUrl)) {
+            return;
+        }
 
         FirebaseUser user = auth.getCurrentUser();
         Map<String, Object> recipe = new HashMap<>();
@@ -96,6 +95,42 @@ public class AddRecipeActivity extends AppCompatActivity {
 
         setLoading(true);
         loadCreatorName(user.getUid(), recipe);
+    }
+
+    //دالة التحقق من المدخلات
+    private boolean isInputValid(String title, String category, String ingredients,
+                                 String steps, String videoUrl) {
+        binding.tilTitle.setError(null);
+        binding.tilCategory.setError(null);
+        binding.tilIngredients.setError(null);
+        binding.tilSteps.setError(null);
+        binding.tilVideo.setError(null);
+
+        if (imageUri == null) {
+            Toast.makeText(this, "Please add a photo", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        if (!RecipeValidator.isValidTitle(title)) {
+            binding.tilTitle.setError("Title must be 3 to 60 characters");
+            return false;
+        }
+        if (!RecipeValidator.isValidCategory(category)) {
+            binding.tilCategory.setError("Choose a category");
+            return false;
+        }
+        if (!RecipeValidator.isValidIngredients(ingredients)) {
+            binding.tilIngredients.setError("Ingredients are required");
+            return false;
+        }
+        if (!RecipeValidator.isValidSteps(steps)) {
+            binding.tilSteps.setError("Steps are required");
+            return false;
+        }
+        if (!VideoLinkValidator.isValidVideoLink(videoUrl)) {
+            binding.tilVideo.setError("Enter a valid YouTube link");
+            return false;
+        }
+        return true;
     }
 
 //جلب إسم صاحب الوصفة لرفعه ضمن بيانات الوصفة لعرضه في شاشة التفاصيل
