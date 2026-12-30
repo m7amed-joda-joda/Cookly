@@ -1,5 +1,6 @@
 package com.team.cookly;
 
+import com.team.cookly.utils.InputValidator;
 public class RecipeValidator {
 
     public static boolean isValidTitle(String title) {
