@@ -2,6 +2,7 @@ package com.team.cookly;
 
 
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -51,6 +52,8 @@ public class HomeScreen extends AppCompatActivity {
 
         updateScreen(0);
         loadRecipes();
+        binding.fabAddRecipe.setOnClickListener(v ->
+                startActivity(new Intent(this, AddRecipeActivity.class)));
     }
 
     private void loadRecipes() {
