@@ -49,6 +49,11 @@ public class HomeScreen extends AppCompatActivity {
         adapter = new RecipeAdapter(this, new ArrayList<>());
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(this));
         binding.recyclerView.setAdapter(adapter);
+        adapter.setOnRecipeClickListener(recipe -> {
+            Intent intent = new Intent(this, RecipeDetailsActivity.class);
+            intent.putExtra(RecipeDetailsActivity.EXTRA_RECIPE, recipe);
+            startActivity(intent);
+        });
 
         updateScreen(0);
         loadRecipes();
