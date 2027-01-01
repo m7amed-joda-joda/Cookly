@@ -20,6 +20,15 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
     private final Context context;
     private List<Recipe> recipes;
 
+    private OnRecipeClickListener listener;
+
+    public interface OnRecipeClickListener {
+        void onRecipeClick(Recipe recipe);
+    }
+
+    public void setOnRecipeClickListener(OnRecipeClickListener listener) {
+        this.listener = listener;
+    }
     public RecipeAdapter(Context context, List<Recipe> recipes) {
         this.context = context;
         this.recipes = recipes;
@@ -45,7 +54,7 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
 
         holder.binding.tvTitle.setText(recipe.getTitle());
         holder.binding.tvCategory.setText(recipe.getCategory());
-        holder.binding.tvCreator.setText(recipe.getCreatorName());
+       holder.binding.tvCreator.setText(recipe.getCreatorName());
 
         if (recipe.hasImage()) {
             Glide.with(context)
@@ -56,6 +65,13 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
         } else {
             holder.binding.imgRecipe.setImageResource(R.drawable.img_placeholder);
         }
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onRecipeClick(recipe);
+            }
+        });
+
     }
 
     @Override
