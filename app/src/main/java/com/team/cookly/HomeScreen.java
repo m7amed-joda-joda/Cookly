@@ -2,6 +2,7 @@ package com.team.cookly;
 
 
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -48,9 +49,16 @@ public class HomeScreen extends AppCompatActivity {
         adapter = new RecipeAdapter(this, new ArrayList<>());
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(this));
         binding.recyclerView.setAdapter(adapter);
+        adapter.setOnRecipeClickListener(recipe -> {
+            Intent intent = new Intent(this, RecipeDetailsActivity.class);
+            intent.putExtra(RecipeDetailsActivity.EXTRA_RECIPE, recipe);
+            startActivity(intent);
+        });
 
         updateScreen(0);
         loadRecipes();
+        binding.fabAddRecipe.setOnClickListener(v ->
+                startActivity(new Intent(this, AddRecipeActivity.class)));
     }
 
     private void loadRecipes() {
